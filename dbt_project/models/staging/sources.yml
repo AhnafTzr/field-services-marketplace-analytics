@@ -1,0 +1,23 @@
+
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw synthetic operational data for the PEX marketplace."
+    schema: main
+
+    tables:
+      - name: raw_buyers
+        description: "Buyer companies registered on the marketplace."
+
+      - name: raw_technicians
+        description: "Technicians providing marketplace services."
+
+      - name: raw_work_orders
+        description: "Service requests posted by buyers."
+
+      - name: raw_bids
+        description: "Technician bids submitted against work orders."
+
+      - name: raw_work_order_events
+        description: "Operational event history for work orders."

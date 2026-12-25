@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: stg_buyers
+    description: >
+      Staging model for buyer companies.
+      Selects and standardizes raw buyer records
+      from the operational source table.
+    columns:
+      - name: buyer_id
+        description: Unique identifier for each buyer company.
+      - name: buyer_name
+        description: Name of the buyer company.
+      - name: region
+        description: Geographic region associated with the buyer.
+      - name: created_at
+        description: Timestamp when the buyer registered.
+
+  - name: stg_technicians
+    description: >
+      Staging model for marketplace technicians.
+      Provides standardized technician attributes
+      and service capabilities.
+    columns:
+      - name: technician_id
+        description: Unique identifier for each technician.
+      - name: technician_name
+        description: Name of the technician.
+      - name: primary_category
+        description: Primary service category of the technician.
+      - name: hourly_rate
+        description: Technician's hourly service rate.
+      - name: is_active
+        description: Indicates whether the technician is active.
+
+  - name: stg_work_orders
+    description: >
+      Staging model for buyer service requests.
+      Contains work-order details, assignment information,
+      scheduling attributes, and financial values.
+    columns:
+      - name: work_order_id
+        description: Unique identifier for each work order.
+      - name: buyer_id
+        description: Identifier of the buyer who created the work order.
+      - name: assigned_technician_id
+        description: Identifier of the assigned technician, when available.
+      - name: category
+        description: Service category requested.
+      - name: region
+        description: Geographic region where service is required.
+      - name: created_at
+        description: Timestamp when the work order was created.
+      - name: scheduled_at
+        description: Scheduled service appointment timestamp.
+      - name: status
+        description: Current operational status of the work order.
+      - name: estimated_value
+        description: Estimated monetary value of the work order.
+      - name: actual_value
+        description: Actual recorded monetary value of the work order.
+
+  - name: stg_bids
+    description: >
+      Staging model for technician bids submitted
+      against marketplace work orders.
+    columns:
+      - name: bid_id
+        description: Unique identifier for each bid.
+      - name: work_order_id
+        description: Work order associated with the bid.
+      - name: technician_id
+        description: Technician who submitted the bid.
+      - name: bid_amount
+        description: Amount quoted by the technician.
+      - name: bid_status
+        description: Current status of the submitted bid.
+      - name: submitted_at
+        description: Timestamp when the bid was submitted.
+
+  - name: stg_work_order_events
+    description: >
+      Staging model for work-order lifecycle events.
+      Provides standardized event records used
+      to calculate assignment, arrival, completion,
+      and cancellation metrics.
+    columns:
+      - name: event_id
+        description: Unique identifier for each operational event.
+      - name: work_order_id
+        description: Work order associated with the event.
+      - name: event_type
+        description: Type of lifecycle event recorded.
+      - name: event_timestamp
+        description: Timestamp when the event occurred.
+      - name: event_source
+        description: Source system or process that generated the event.

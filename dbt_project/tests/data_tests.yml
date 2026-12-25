@@ -1,0 +1,24 @@
+
+version: 2
+
+data_tests:
+  - name: assert_work_order_flags_are_consistent
+    description: >
+      Validates that derived work-order flags accurately reflect
+      the underlying assignment, completion, and cancellation data.
+
+  - name: assert_work_order_event_sequence_is_valid
+    description: >
+      Validates the chronological integrity of work-order events.
+      Assignment, check-in, completion, and cancellation timestamps
+      must follow the expected operational sequence.
+
+  - name: assert_work_order_financial_values_are_valid
+    description: >
+      Ensures estimated work-order values, actual values, and
+      aggregated bid amounts are non-negative.
+
+  - name: assert_bid_status_counts_are_consistent
+    description: >
+      Ensures that accepted, rejected, submitted, and withdrawn
+      bid counts reconcile with the total number of bids.

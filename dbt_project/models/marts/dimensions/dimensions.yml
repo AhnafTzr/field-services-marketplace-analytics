@@ -1,0 +1,68 @@
+﻿version: 2
+
+models:
+  - name: dim_buyers
+    description: >
+      Buyer dimension containing one record per buyer,
+      including company name, region, and registration date.
+
+    columns:
+      - name: buyer_id
+        description: Unique identifier for each buyer.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_technicians
+    description: >
+      Technician dimension containing one record per technician,
+      including service category, hourly rate, and active status.
+
+    columns:
+      - name: technician_id
+        description: Unique identifier for each technician.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_work_orders
+    description: >
+      Comprehensive work-order dimension containing one record
+      per work order, enriched with buyer, technician, event,
+      bidding, operational, and financial attributes.
+
+    columns:
+      - name: work_order_id
+        description: Unique identifier for each work order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assigned_technician_id
+        description: Technician assigned to the work order.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_technicians')
+                field: technician_id
+
+      - name: buyer_id
+        description: Buyer associated with the work order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_buyers')
+                field: buyer_id
+
+      - name: status
+        description: Current operational status of the work order.
+
+      - name: category
+        description: Service category of the work order.
+
+      - name: estimated_value
+        description: Estimated financial value of the work order.
+
+      - name: actual_value
+        description: Actual financial value of the work order.

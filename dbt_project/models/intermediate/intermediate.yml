@@ -1,0 +1,112 @@
+
+version: 2
+
+models:
+  - name: int_work_orders_enriched
+    description: >
+      Enriched work-order dataset combining work-order,
+      buyer, and technician information. Retains duplicate
+      work-order records for downstream data-quality handling.
+    columns:
+      - name: work_order_id
+        description: Work-order identifier. Duplicate records may be present.
+
+      - name: buyer_id
+        description: Identifier of the buyer who created the work order.
+
+      - name: buyer_name
+        description: Name of the buyer company.
+
+      - name: assigned_technician_id
+        description: Identifier of the assigned technician. Null when unassigned.
+
+      - name: technician_name
+        description: Name of the assigned technician. Null when unassigned.
+
+      - name: category
+        description: Service category requested by the buyer.
+
+      - name: status
+        description: Current operational status of the work order.
+
+      - name: estimated_value
+        description: Estimated monetary value of the work order.
+
+      - name: actual_value
+        description: Actual monetary value recorded for the work order.
+
+  - name: int_work_order_event_metrics
+    description: >
+      Aggregated work-order event timestamps and operational
+      duration metrics derived from event history.
+    columns:
+      - name: work_order_id
+        description: Unique work-order identifier at this model's grain.
+
+      - name: created_at
+        description: Earliest recorded work-order creation timestamp.
+
+      - name: first_bid_received_at
+        description: Earliest recorded timestamp when a bid was received.
+
+      - name: assigned_at
+        description: Earliest recorded technician assignment timestamp.
+
+      - name: checked_in_at
+        description: Earliest recorded technician check-in timestamp.
+
+      - name: completed_at
+        description: Earliest recorded work-order completion timestamp.
+
+      - name: cancelled_at
+        description: Earliest recorded work-order cancellation timestamp.
+
+      - name: time_to_assign_minutes
+        description: Elapsed minutes between work-order creation and assignment.
+
+      - name: time_to_checkin_minutes
+        description: Elapsed minutes between assignment and technician check-in.
+
+      - name: time_to_complete_minutes
+        description: Elapsed minutes between work-order creation and completion.
+
+  - name: int_work_order_bid_metrics
+    description: >
+      Work-order-level aggregation of technician bidding activity,
+      bid statuses, bid amounts, and submission timestamps.
+    columns:
+      - name: work_order_id
+        description: Work-order identifier at this model's grain.
+
+      - name: total_bid_count
+        description: Total number of bids received for the work order.
+
+      - name: unique_bidding_technicians
+        description: Number of distinct technicians who submitted bids.
+
+      - name: accepted_bid_count
+        description: Number of bids with accepted status.
+
+      - name: rejected_bid_count
+        description: Number of bids with rejected status.
+
+      - name: submitted_bid_count
+        description: Number of bids with submitted status.
+
+      - name: withdrawn_bid_count
+        description: Number of bids with withdrawn status.
+
+      - name: average_bid_amount
+        description: Average of non-null bid amounts.
+
+      - name: minimum_bid_amount
+        description: Minimum non-null bid amount.
+
+      - name: maximum_bid_amount
+        description: Maximum non-null bid amount.
+
+      - name: first_bid_submitted_at
+        description: Earliest bid submission timestamp for the work order.
+
+      - name: last_bid_submitted_at
+        description: Latest bid submission timestamp for the work order.

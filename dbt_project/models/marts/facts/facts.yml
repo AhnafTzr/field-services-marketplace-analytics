@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: fct_work_orders
+    description: >
+      Central work-order fact table containing one record
+      per unique work order. Supports marketplace liquidity,
+      service delivery, bidding, and financial analysis.
+
+    columns:
+      - name: work_order_id
+        description: Unique work-order identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: buyer_id
+        description: Buyer associated with the work order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_buyers')
+                field: buyer_id
+
+      - name: assigned_technician_id
+        description: Assigned technician, if available.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_technicians')
+                field: technician_id
+
+      - name: is_filled
+        description: 1 when a technician is assigned, otherwise 0.
+
+      - name: is_completed
+        description: 1 when a completion timestamp exists.
+
+      - name: is_cancelled
+        description: 1 when a cancellation timestamp exists.
+
+      - name: is_on_time_arrival
+        description: >
+          1 when check-in occurs on or before the scheduled time,
+          0 when late, and NULL when arrival data is unavailable.
+
+      - name: actual_value
+        description: Actual financial value of the work order.
+
+      - name: total_bid_count
+        description: Number of bids submitted against the work order.
+
+      - name: time_to_assign_minutes
+        description: Minutes between work-order creation and assignment.

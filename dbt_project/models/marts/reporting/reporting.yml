@@ -1,0 +1,114 @@
+﻿
+version: 2
+
+models:
+  - name: mart_marketplace_liquidity
+    description: >
+      Business-facing marketplace liquidity reporting table.
+      Contains daily work-order metrics grouped by service
+      category and work-order region. Supports fill-rate,
+      assignment-time, and bid-to-order analysis.
+
+
+    columns:
+      - name: work_order_date
+        description: Date when the work order was created.
+        data_tests:
+          - not_null
+
+      - name: category
+        description: Service category such as Networking, POS, or Cabling.
+        data_tests:
+          - not_null
+
+      - name: work_order_region
+        description: Geographic region associated with the work order.
+
+      - name: total_work_orders
+        description: Total work orders within the reporting group.
+        data_tests:
+          - not_null
+
+      - name: filled_work_orders
+        description: Number of work orders with an assigned technician.
+        data_tests:
+          - not_null
+
+      - name: unfilled_work_orders
+        description: Number of work orders without an assigned technician.
+        data_tests:
+          - not_null
+
+      - name: fill_rate_pct
+        description: Percentage of work orders with an assigned technician.
+        data_tests:
+          - not_null
+
+      - name: avg_time_to_assign_minutes
+        description: Average minutes between work-order creation and assignment.
+
+      - name: total_bids
+        description: Total technician bids received within the reporting group.
+        data_tests:
+          - not_null
+
+      - name: bid_to_order_ratio
+        description: Average number of bids per work order within the reporting group.
+
+  - name: mart_service_delivery
+    description: >
+      Business-facing service delivery reporting table.
+      Contains daily completion, cancellation, arrival,
+      and service delivery metrics grouped by category
+      and work-order region.
+
+    columns:
+      - name: work_order_date
+        description: Date when the work order was created.
+        data_tests:
+          - not_null
+
+      - name: category
+        description: Service category such as Networking, POS, or Cabling.
+        data_tests:
+          - not_null
+
+      - name: work_order_region
+        description: Geographic region associated with the work order.
+
+      - name: total_work_orders
+        description: Total work orders within the reporting group.
+        data_tests:
+          - not_null
+
+      - name: completed_work_orders
+        description: Number of work orders with a recorded completion event.
+        data_tests:
+          - not_null
+
+      - name: cancelled_work_orders
+        description: Number of work orders with a recorded cancellation event.
+        data_tests:
+          - not_null
+
+      - name: work_orders_with_arrival_data
+        description: Number of work orders with recorded arrival data.
+        data_tests:
+          - not_null
+
+      - name: on_time_arrivals
+        description: Number of work orders where technician arrival was on time.
+        data_tests:
+          - not_null
+
+      - name: on_time_arrival_rate_pct
+        description: >
+          Percentage of work orders with arrival data
+          where the technician arrived on or before
+          the scheduled time.
+
+      - name: avg_time_to_checkin_minutes
+        description: Average minutes between work-order creation and technician check-in.
+
+      - name: avg_time_to_complete_minutes
+        description: Average minutes between work-order creation and completion.
