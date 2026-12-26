@@ -98,9 +98,11 @@ field-services-marketplace-analytics/
 
 ## Documentation
 
-See the Business Requirements Document:
+Explore the project's documentation:
 
-`docs/business_requirements/PEX_Business_Requirements_Document.pdf`
+- [Explore PEX Marketplace dbt Documentation](https://ahnaftzr.github.io/field-services-marketplace-analytics/#!/overview)
+- [View the Data Dictionary](docs/data_dictionary.md)
+- [Business Requirements Document](docs/business_requirements/PEX_Business_Requirements_Document.pdf)
 
 ## Data Disclaimer
 
